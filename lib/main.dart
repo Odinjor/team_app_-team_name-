@@ -34,6 +34,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   late final AnimationController _controller;
   late final Animation<double> _fade;
 
+
   @override
   void initState() {
     super.initState();
@@ -42,6 +43,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
       vsync: this,
     );
     _fade = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
+    _controller.forward();
   }
 
   @override
@@ -111,12 +113,9 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   }
 
   void _toggleImage() {
-    if (_isFirstImage) {
-      _controller.forward();
-    } else {
-      _controller.reverse();
-    }
-    setState(() => _isFirstImage = !_isFirstImage);
+    _controller.reset();
+    _controller.forward();
+    setState(() { _isFirstImage = !_isFirstImage;});
   }
 
   @override
@@ -180,9 +179,9 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
               FadeTransition(
                 opacity: _fade,
                 child: Image.asset(
-                  _isFirstImage ? 'assets/Inspiration.jpg' : 'assets/image2.jpg',
-                  width: 280,
-                  height: 280,
+                  _isFirstImage ? 'assets/Inspiration.jpg' : 'assets/images2.jpg',
+                  width: 180,
+                  height: 180,
                   fit: BoxFit.cover,
                 ),
               ),
